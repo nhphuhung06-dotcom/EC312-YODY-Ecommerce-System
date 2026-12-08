@@ -1,0 +1,26 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T10:45:00.000Z" agent="Mozilla/5.0" version="24.7.17" type="device">
+  <diagram id="arch" name="Architecture 3-Tier">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" value="1. Tầng Giao Diện (Presentation Tier)
+index.html + styles.css + app.js
+(Cửa hàng 500 SP, Giỏ hàng, Tra cứu đơn, Admin OMS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="80" y="40" width="740" height="100" as="geometry" /></mxCell>
+        <mxCell id="t2" value="2. Tầng Xử Lý Nghiệp Vụ (Application Tier)
+Node.js HTTP Server (server.js - Port 3000)
+GET /api/products | GET/POST /api/orders | GET /api/stats" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="80" y="200" width="740" height="110" as="geometry" /></mxCell>
+        <mxCell id="t3a" value="products_500.json &amp;amp; products_data.js
+(CSDL 500 SKU YODY)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="80" y="380" width="230" height="90" as="geometry" /></mxCell>
+        <mxCell id="t3b" value="Browser localStorage
+(yody_cart, yody_orders)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="335" y="380" width="230" height="90" as="geometry" /></mxCell>
+        <mxCell id="t3c" value="images/ &amp;amp; Excel
+(290 ảnh YODY + .xlsx)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="590" y="380" width="230" height="90" as="geometry" /></mxCell>
+        <mxCell id="ae1" value="Fetch JSON API / Static HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="t1" target="t2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae2" value="Nạp 500 SP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="t2" target="t3a"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae3" value="Lưu giỏ &amp;amp; đơn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="t1" target="t3b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae4" value="Xuất file Excel &amp;amp; ảnh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="t2" target="t3c"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

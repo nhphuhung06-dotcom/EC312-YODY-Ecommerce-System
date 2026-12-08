@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T10:45:00.000Z" agent="Mozilla/5.0" version="24.7.17" type="device">
+  <diagram id="bpmn" name="BPMN Dat Hang YODY">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pool" value="Quy trình Đặt hàng &amp;amp; Thanh toán trực tuyến YODY" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=1;startSize=30;horizontalStack=0;html=1;fillColor=#f1f5f9;strokeColor=#475569;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="30" width="1020" height="620" as="geometry" /></mxCell>
+        <mxCell id="lane1" value="Khách hàng" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontStyle=1;" vertex="1" parent="pool"><mxGeometry x="0" y="30" width="1020" height="150" as="geometry" /></mxCell>
+        <mxCell id="lane2" value="Hệ thống Web YODY" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontStyle=1;" vertex="1" parent="pool"><mxGeometry x="0" y="180" width="1020" height="160" as="geometry" /></mxCell>
+        <mxCell id="lane3" value="Cổng VNPAY Sandbox" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontStyle=1;" vertex="1" parent="pool"><mxGeometry x="0" y="340" width="1020" height="140" as="geometry" /></mxCell>
+        <mxCell id="lane4" value="Kho &amp;amp; ĐVVC (GHN)" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontStyle=1;" vertex="1" parent="pool"><mxGeometry x="0" y="480" width="1020" height="140" as="geometry" /></mxCell>
+        <mxCell id="c_start" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="lane1"><mxGeometry x="60" y="55" width="36" height="36" as="geometry" /></mxCell>
+        <mxCell id="c_browse" value="Chọn SP, màu, size &amp;amp; thêm vào giỏ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="lane1"><mxGeometry x="130" y="43" width="140" height="60" as="geometry" /></mxCell>
+        <mxCell id="c_info" value="Nhập thông tin nhận hàng &amp;amp; Voucher" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="lane1"><mxGeometry x="310" y="43" width="140" height="60" as="geometry" /></mxCell>
+        <mxCell id="c_pay" value="Chọn COD hoặc VNPAY QR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="lane1"><mxGeometry x="490" y="43" width="130" height="60" as="geometry" /></mxCell>
+        <mxCell id="c_recv" value="Nhận hàng &amp;amp; kết thúc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="lane1"><mxGeometry x="860" y="43" width="120" height="60" as="geometry" /></mxCell>
+        <mxCell id="s_gw" value="VNPAY?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="lane2"><mxGeometry x="495" y="50" width="70" height="60" as="geometry" /></mxCell>
+        <mxCell id="s_stock" value="Kiểm tra &amp;amp; trừ tồn kho SKU tự động" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="lane2"><mxGeometry x="630" y="50" width="150" height="60" as="geometry" /></mxCell>
+        <mxCell id="s_done" value="Cập nhật đơn hàng &amp;amp; lưu lịch sử" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="lane2"><mxGeometry x="840" y="50" width="150" height="60" as="geometry" /></mxCell>
+        <mxCell id="v_qr" value="Sinh mã QR &amp;amp; xác thực giao dịch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="lane3"><mxGeometry x="460" y="40" width="140" height="60" as="geometry" /></mxCell>
+        <mxCell id="w_pack" value="In phiếu, đóng gói &amp;amp; giao cho GHN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="lane4"><mxGeometry x="630" y="40" width="150" height="60" as="geometry" /></mxCell>
+        <mxCell id="w_ship" value="Shipper giao hàng tới khách" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="lane4"><mxGeometry x="840" y="40" width="150" height="60" as="geometry" /></mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="c_start" target="c_browse"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="c_browse" target="c_info"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="c_info" target="c_pay"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="c_pay" target="s_gw"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="s_gw" target="v_qr"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="Thành công" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="v_qr" target="s_stock"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="COD" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="s_gw" target="s_stock"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="s_stock" target="w_pack"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="w_pack" target="w_ship"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="w_ship" target="s_done"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;" edge="1" parent="1" source="s_done" target="c_recv"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

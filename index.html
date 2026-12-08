@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YODY Fashion — Hệ thống Thương mại Điện tử Đa kênh (EC312 UIT)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Vector Icons (SVG) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Playfair Display (Editorial) + Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Design System & Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            yody: {
+              yellow: '#FCAF17',
+              yellowHover: '#E59D0E',
+              navy: '#0F2942',
+              navyLight: '#1A3B5C',
+              navyDark: '#091A2B',
+              blue: '#003B71',
+              red: '#DC2626'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            editorial: ['Playfair Display', 'Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- SKIP TO MAIN CONTENT (WCAG 2.1 Accessibility) -->
+  <a href="#mainContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-yody-yellow focus:text-yody-navy focus:font-bold focus:rounded-lg">
+    Chuyển đến nội dung chính
+  </a>
+
+  <!-- TOAST NOTIFICATION CONTAINER (Replaces native alert()) -->
+  <div id="toastContainer" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-yody-navy text-slate-100 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5">
+          <i data-lucide="truck" class="w-3.5 h-3.5 text-yody-yellow" aria-hidden="true"></i>
+          <span>Freeship đơn từ <strong>200.000đ</strong></span>
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-yody-yellow" aria-hidden="true"></i>
+          <span>15 ngày đổi size miễn phí tại 260+ cửa hàng</span>
+        </span>
+        <span class="hidden lg:inline-flex items-center gap-1.5 text-slate-300">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-yody-yellow" aria-hidden="true"></i>
+          <span>Đồ án EC312 — UIT (Nguyễn Hữu Phú Hưng • 24520606)</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline text-slate-300">Hotline: <strong class="text-yody-yellow tabular-nums">1800 2086</strong></span>
+        <span class="hidden sm:inline text-slate-600" aria-hidden="true">|</span>
+        <button onclick="switchView('tracking')" class="hover:text-yody-yellow transition inline-flex items-center gap-1.5 py-1 px-2 rounded focus-visible:ring-2 focus-visible:ring-yody-yellow">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Tra cứu đơn</span>
+        </button>
+        <button onclick="switchView('admin')" class="bg-yody-yellow/15 hover:bg-yody-yellow hover:text-yody-navy text-yody-yellow px-2.5 py-1 rounded-md font-bold transition inline-flex items-center gap-1.5 border border-yody-yellow/30">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Admin OMS</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN STICKY HEADER -->
+  <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-3 md:gap-5">
+
+        <!-- BRAND LOGO -->
+        <a href="javascript:void(0)" onclick="resetAndHome()" aria-label="Trang chủ YODY Fashion" class="flex items-center gap-2.5 flex-shrink-0 group">
+          <div class="w-11 h-11 rounded-xl bg-yody-yellow flex items-center justify-center text-yody-navy font-black text-2xl shadow-sm group-hover:scale-105 transition-transform">
+            Y
+          </div>
+          <div>
+            <div class="text-2xl font-black tracking-tight text-yody-navy flex items-baseline leading-none">
+              YODY<span class="text-yody-yellow text-3xl leading-none">.</span>
+            </div>
+            <div class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold mt-0.5">
+              Look good • Feel good
+            </div>
+          </div>
+        </a>
+
+        <!-- INSTANT LIVE SEARCH -->
+        <div class="flex-1 max-w-xl relative">
+          <label for="searchInput" class="sr-only">Tìm kiếm sản phẩm YODY</label>
+          <div class="relative">
+            <input
+              type="text"
+              id="searchInput"
+              oninput="handleSearch(this.value)"
+              placeholder="Tìm 500+ sản phẩm: Polo Cafe, Coolmax, Jean, Sơ mi..."
+              autocomplete="off"
+              class="w-full min-h-[44px] bg-slate-100 focus:bg-white border border-slate-200 focus:border-yody-navy rounded-full py-2.5 pl-11 pr-11 text-sm text-slate-900 placeholder:text-slate-500 transition-colors"
+            >
+            <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <button
+              id="clearSearchBtn"
+              onclick="clearSearch()"
+              aria-label="Xóa từ khóa tìm kiếm"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-200 transition"
+            >
+              <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+          <!-- Live Search Dropdown -->
+          <div id="searchDropdown" role="listbox" aria-label="Gợi ý sản phẩm" class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl shadow-xl border border-slate-200 max-h-96 overflow-y-auto z-50 p-2"></div>
+        </div>
+
+        <!-- HEADER ACTIONS (Touch targets >= 44px) -->
+        <div class="flex items-center gap-2">
+          <button
+            onclick="openSizeGuideModal()"
+            class="hidden md:inline-flex items-center gap-2 px-4 min-h-[44px] bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 rounded-full text-xs font-bold transition"
+          >
+            <i data-lucide="ruler" class="w-4 h-4 text-amber-700" aria-hidden="true"></i>
+            <span>Tư vấn Size AI</span>
+          </button>
+
+          <button
+            onclick="switchView('store')"
+            id="navStoreBtn"
+            class="inline-flex items-center gap-1.5 px-3 min-h-[44px] text-yody-navy hover:bg-slate-100 rounded-xl text-sm font-bold transition"
+          >
+            <i data-lucide="store" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="hidden sm:inline">Cửa hàng</span>
+          </button>
+
+          <button
+            onclick="showWishlistNotice()"
+            aria-label="Danh sách sản phẩm yêu thích"
+            class="w-11 h-11 flex items-center justify-center text-slate-600 hover:text-red-600 rounded-full hover:bg-slate-100 transition"
+          >
+            <i data-lucide="heart" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+
+          <button
+            onclick="toggleCartDrawer(true)"
+            aria-label="Mở giỏ hàng"
+            class="relative inline-flex items-center gap-2 px-4 min-h-[44px] bg-yody-navy hover:bg-yody-navyLight text-white rounded-full text-sm font-bold shadow-sm transition active:scale-[0.98]"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-yody-yellow" aria-hidden="true"></i>
+            <span class="hidden sm:inline">Giỏ hàng</span>
+            <span id="cartCountBadge" class="bg-yody-yellow text-yody-navy text-xs font-black min-w-[22px] h-[22px] px-1 rounded-full flex items-center justify-center tabular-nums">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- HORIZONTAL CATEGORY NAVIGATION -->
+      <nav aria-label="Danh mục sản phẩm" class="flex items-center gap-1.5 mt-3 pt-2.5 border-t border-slate-100 overflow-x-auto no-scrollbar text-xs font-semibold">
+        <button onclick="filterByCategory('all')" class="cat-pill active px-3.5 py-1.5 rounded-full whitespace-nowrap inline-flex items-center gap-1.5">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Tất cả (500)</span>
+        </button>
+        <button onclick="filterByCategory('Áo Polo Nam')" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap">Áo Polo Nam</button>
+        <button onclick="filterByCategory('Áo Sơ Mi Nam')" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap">Áo Sơ Mi Nam</button>
+        <button onclick="filterByCategory('Quần Jean Nam')" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap">Quần Jean Nam</button>
+        <button onclick="filterByCategory('Quần Âu Nam')" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap">Quần Âu Nam</button>
+        <button onclick="filterByCategory('Quần Short Nam')" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap">Quần Short Nam</button>
+        <button onclick="filterByCategory('Áo Khoác Nam')" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap">Áo Khoác Nam</button>
+        <button onclick="filterByCategory('Áo Polo Nữ')" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap">Áo Polo Nữ</button>
+        <button onclick="filterByCategory('Áo Sơ Mi Nữ')" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap">Áo Sơ Mi Nữ</button>
+        <button onclick="filterByCategory('Áo Thun Nữ')" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap">Áo Thun Nữ</button>
+        <button onclick="filterByCategory('Quần Jean Nữ')" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap">Quần Jean Nữ</button>
+        <button onclick="filterByCategory('Áo Khoác Nữ')" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap">Áo Khoác Nữ</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main id="mainContent" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: STOREFRONT (PRODUCTS & SHOPPING)   -->
+    <!-- ========================================== -->
+    <div id="storeView" class="view-section">
+
+      <!-- EDITORIAL HERO + BENTO VALUE PROPOSITION -->
+      <section aria-label="Giới thiệu bộ sưu tập" class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-8">
+        <div class="lg:col-span-8 relative rounded-2xl overflow-hidden bg-gradient-to-br from-yody-navyDark via-yody-navy to-yody-blue text-white p-6 md:p-10 shadow-md flex flex-col justify-between">
+          <div class="space-y-4 max-w-xl relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-yody-yellow text-yody-navy font-extrabold text-xs uppercase tracking-wider rounded-full">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Bộ Sưu Tập YODY Omnichannel 2026</span>
+            </div>
+            <h1 class="font-editorial text-3xl md:text-5xl font-bold tracking-tight leading-[1.15]">
+              Thời Trang Việt,<br>
+              <span class="text-yody-yellow italic">Chuẩn Phom &amp; Bền Bỉ</span>
+            </h1>
+            <p class="text-slate-200 text-sm md:text-base leading-relaxed">
+              Khám phá <strong class="text-white">500 sản phẩm chính hãng</strong> với công nghệ vải Cafe khử mùi, Coolmax làm mát &amp; Airycool siêu nhẹ — tích hợp AI tư vấn kích cỡ tức thì.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="scrollToProducts()" class="px-5 min-h-[44px] bg-yody-yellow hover:bg-yody-yellowHover text-yody-navy font-extrabold text-sm rounded-xl shadow-sm transition inline-flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Khám phá 500 sản phẩm</span>
+              </button>
+              <button onclick="openSizeGuideModal()" class="px-5 min-h-[44px] bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-xl border border-white/20 transition inline-flex items-center gap-2">
+                <i data-lucide="wand-2" class="w-4 h-4 text-yody-yellow" aria-hidden="true"></i>
+                <span>Tư vấn Size AI</span>
+              </button>
+              <a href="YODY_500_SAN_PHAM_CO_HINH_ANH.xlsx" download class="px-4 min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition inline-flex items-center gap-2">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Tải Excel 500 SP</span>
+              </a>
+            </div>
+          </div>
+          <div class="hidden xl:block absolute right-6 bottom-4 text-[130px] font-black text-white/5 select-none pointer-events-none leading-none">
+            YODY
+          </div>
+        </div>
+
+        <!-- BENTO FEATURE CARDS -->
+        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center flex-shrink-0 text-amber-700">
+              <i data-lucide="cpu" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-slate-900 text-sm">AI Smart Size Recommender</h2>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Phân tích BMI &amp; độ chùng phom áo (Ease Allowance) đạt độ chính xác 91.4%.</p>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center flex-shrink-0 text-emerald-700">
+              <i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-slate-900 text-sm">Đồng bộ SKU &amp; VNPAY QR</h2>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Trừ kho nguyên tử chống overselling, thanh toán VNPAY Sandbox &amp; đổi trả 15 ngày.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILTER SIDEBAR + PRODUCT GRID -->
+      <div class="flex flex-col lg:flex-row gap-6">
+
+        <!-- SIDEBAR FILTERS -->
+        <aside aria-label="Bộ lọc sản phẩm" class="w-full lg:w-64 flex-shrink-0 space-y-5">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h2 class="font-bold text-slate-900 flex items-center gap-2 text-sm">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-yody-navy" aria-hidden="true"></i>
+                <span>Bộ lọc sản phẩm</span>
+              </h2>
+              <button onclick="resetFilters()" class="text-xs text-slate-500 hover:text-yody-red font-semibold py-1 px-2 rounded transition">
+                Xóa lọc
+              </button>
+            </div>
+
+            <!-- Price Filter -->
+            <fieldset>
+              <legend class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">Khoảng giá</legend>
+              <div class="space-y-2 text-xs text-slate-700">
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-yody-navy py-0.5">
+                  <input type="radio" name="priceRange" value="all" checked onchange="applyFilters()" class="w-4 h-4 accent-yody-navy">
+                  <span>Tất cả mức giá</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-yody-navy py-0.5">
+                  <input type="radio" name="priceRange" value="under300" onchange="applyFilters()" class="w-4 h-4 accent-yody-navy">
+                  <span>Dưới 300.000đ</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-yody-navy py-0.5">
+                  <input type="radio" name="priceRange" value="300to500" onchange="applyFilters()" class="w-4 h-4 accent-yody-navy">
+                  <span>300.000đ – 500.000đ</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-yody-navy py-0.5">
+                  <input type="radio" name="priceRange" value="above500" onchange="applyFilters()" class="w-4 h-4 accent-yody-navy">
+                  <span>Trên 500.000đ</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Size Filter -->
+            <div>
+              <span class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">Kích cỡ (Size)</span>
+              <div class="grid grid-cols-5 gap-1.5">
+                <button onclick="toggleSizeFilter('S')" class="size-btn text-xs font-bold border border-slate-200 rounded-lg text-slate-700 hover:border-yody-navy" data-size="S">S</button>
+                <button onclick="toggleSizeFilter('M')" class="size-btn text-xs font-bold border border-slate-200 rounded-lg text-slate-700 hover:border-yody-navy" data-size="M">M</button>
+                <button onclick="toggleSizeFilter('L')" class="size-btn text-xs font-bold border border-slate-200 rounded-lg text-slate-700 hover:border-yody-navy" data-size="L">L</button>
+                <button onclick="toggleSizeFilter('XL')" class="size-btn text-xs font-bold border border-slate-200 rounded-lg text-slate-700 hover:border-yody-navy" data-size="XL">XL</button>
+                <button onclick="toggleSizeFilter('2XL')" class="size-btn text-xs font-bold border border-slate-200 rounded-lg text-slate-700 hover:border-yody-navy" data-size="2XL">2XL</button>
+              </div>
+            </div>
+
+            <!-- Color Filter -->
+            <div>
+              <span class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">Màu sắc</span>
+              <div class="flex flex-wrap gap-2" id="colorFilterContainer"></div>
+            </div>
+
+            <!-- Material Technology Filter -->
+            <div>
+              <label for="materialFilter" class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">Chất liệu công nghệ</label>
+              <select id="materialFilter" onchange="applyFilters()" class="w-full min-h-[40px] text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:border-yody-navy">
+                <option value="all">Tất cả chất liệu</option>
+                <option value="Cafe">Vải Cafe sinh học</option>
+                <option value="Coolmax">Sợi Coolmax làm mát</option>
+                <option value="Airycool">Airycool siêu nhẹ</option>
+                <option value="Cotton">Cotton Compact 100%</option>
+                <option value="Denim">Denim co giãn</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- YODY SERVICE COMMITMENT -->
+          <div class="bg-amber-50/70 border border-amber-200/80 p-4 rounded-2xl space-y-2.5">
+            <h3 class="font-bold text-amber-950 text-xs flex items-center gap-1.5">
+              <i data-lucide="award" class="w-4 h-4 text-amber-700" aria-hidden="true"></i>
+              <span>Cam kết YODY Omnichannel</span>
+            </h3>
+            <ul class="text-xs text-amber-900 space-y-2">
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-700 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                <span>Kiểm tra hàng trước khi thanh toán (COD).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-700 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                <span>Đổi size miễn phí trong 15 ngày toàn quốc.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-700 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                <span>Tích lũy 3–5% điểm Yody Points.</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- PRODUCT CATALOG -->
+        <section class="flex-1 space-y-5" id="productSection" aria-label="Danh sách sản phẩm">
+
+          <!-- Toolbar -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-slate-600">
+              Hiển thị <span id="displayedCount" class="font-extrabold text-yody-navy tabular-nums">0</span> / <span id="totalAvailableCount" class="font-extrabold text-yody-navy tabular-nums">500</span> sản phẩm
+              <span id="activeFilterBadge" class="hidden ml-2 px-2.5 py-0.5 bg-amber-100 text-amber-900 font-bold rounded-full text-[11px]">
+                Đang lọc
+              </span>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <label for="sortBy" class="text-slate-600 font-semibold">Sắp xếp:</label>
+              <select id="sortBy" onchange="applyFilters()" class="min-h-[38px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 focus:border-yody-navy">
+                <option value="featured">Nổi bật nhất</option>
+                <option value="sold">Bán chạy nhất</option>
+                <option value="priceAsc">Giá: Thấp đến Cao</option>
+                <option value="priceDesc">Giá: Cao đến Thấp</option>
+                <option value="discount">Giảm giá nhiều nhất</option>
+                <option value="rating">Đánh giá cao nhất</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Grid -->
+          <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+          <!-- Empty State -->
+          <div id="emptyState" class="hidden bg-white p-12 text-center rounded-2xl border border-slate-200 space-y-3">
+            <div class="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-500">
+              <i data-lucide="package-open" class="w-7 h-7" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Không tìm thấy sản phẩm phù hợp</h3>
+            <p class="text-xs text-slate-600 max-w-sm mx-auto">Thử thay đổi từ khóa hoặc đặt lại bộ lọc để xem toàn bộ 500 sản phẩm YODY.</p>
+            <button onclick="resetFilters()" class="px-5 min-h-[44px] bg-yody-yellow hover:bg-yody-yellowHover text-yody-navy font-bold text-xs rounded-xl transition">
+              Thiết lập lại bộ lọc
+            </button>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Phân trang sản phẩm" id="paginationContainer" class="flex items-center justify-center gap-1.5 pt-4"></nav>
+        </section>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: ORDER TRACKING (TRA CỨU ĐƠN HÀNG) -->
+    <!-- ========================================== -->
+    <section id="trackingView" class="view-section hidden max-w-3xl mx-auto space-y-6" aria-label="Tra cứu đơn hàng">
+      <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+        <div class="text-center space-y-2">
+          <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center mx-auto text-amber-800">
+            <i data-lucide="package-search" class="w-6 h-6" aria-hidden="true"></i>
+          </div>
+          <h1 class="text-xl font-extrabold text-yody-navy">Tra Cứu Tiến Độ Đơn Hàng</h1>
+          <p class="text-xs text-slate-600">Nhập mã đơn hàng (VD: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">YD-20261125-8492</code>) hoặc số điện thoại đặt hàng</p>
+        </div>
+
+        <div class="max-w-md mx-auto space-y-1.5">
+          <label for="trackInput" class="block text-xs font-bold text-slate-700">Mã đơn hàng / Số điện thoại</label>
+          <div class="flex gap-2">
+            <input type="text" id="trackInput" placeholder="VD: YD-20261125-8492 hoặc 0987654321" class="flex-1 min-h-[44px] bg-slate-50 border border-slate-200 focus:bg-white focus:border-yody-navy rounded-xl px-4 text-sm">
+            <button onclick="lookupOrder()" class="px-5 min-h-[44px] bg-yody-navy hover:bg-yody-navyLight text-white font-bold text-xs rounded-xl shadow-sm transition">
+              Tra cứu
+            </button>
+          </div>
+          <p id="trackError" class="hidden text-xs text-red-600 font-semibold"></p>
+        </div>
+      </div>
+
+      <div id="trackingResult" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: ADMIN DASHBOARD (OMS PORTAL)       -->
+    <!-- ========================================== -->
+    <section id="adminView" class="view-section hidden space-y-6" aria-label="Bảng điều khiển quản trị">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-yody-navy text-white p-6 rounded-2xl shadow-sm">
+        <div>
+          <div class="text-xs text-yody-yellow font-bold uppercase tracking-wider">Hệ Thống Quản Trị TMĐT (Admin OMS)</div>
+          <h1 class="text-2xl font-black mt-0.5">YODY Omnichannel Management</h1>
+          <p class="text-slate-300 text-xs mt-1">Đồ án EC312 — SVTH: Nguyễn Hữu Phú Hưng (24520606) • GVHD: ThS. Trình Trọng Tín</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportDataExcel()" class="px-4 min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition inline-flex items-center gap-2">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Xuất Excel 500 SP</span>
+          </button>
+          <button onclick="switchView('store')" class="px-4 min-h-[44px] bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-xl transition inline-flex items-center gap-2">
+            <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Về cửa hàng</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
+          <div class="text-xs font-semibold text-slate-500">Tổng sản phẩm (SKU)</div>
+          <div class="text-2xl font-black text-yody-navy tabular-nums" id="kpiTotalSku">500</div>
+          <div class="text-xs text-emerald-700 font-semibold inline-flex items-center gap-1">
+            <i data-lucide="trending-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>11 danh mục thời trang</span>
+          </div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
+          <div class="text-xs font-semibold text-slate-500">Tổng Đơn Hàng</div>
+          <div class="text-2xl font-black text-yody-navy tabular-nums" id="kpiTotalOrders">0</div>
+          <div class="text-xs text-blue-700 font-semibold inline-flex items-center gap-1">
+            <i data-lucide="package" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Xử lý tự động OMS</span>
+          </div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
+          <div class="text-xs font-semibold text-slate-500">Doanh Thu Mô Phỏng</div>
+          <div class="text-2xl font-black text-amber-700 tabular-nums" id="kpiTotalRevenue">0đ</div>
+          <div class="text-xs text-emerald-700 font-semibold inline-flex items-center gap-1">
+            <i data-lucide="credit-card" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>VNPAY &amp; COD</span>
+          </div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
+          <div class="text-xs font-semibold text-slate-500">Tồn Kho An Toàn</div>
+          <div class="text-2xl font-black text-slate-900 tabular-nums" id="kpiTotalStock">0</div>
+          <div class="text-xs text-slate-600 font-semibold inline-flex items-center gap-1">
+            <i data-lucide="warehouse" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>260+ cửa hàng YODY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TABS -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="flex border-b border-slate-200 bg-slate-50" role="tablist">
+          <button onclick="switchAdminTab('products')" id="adminTabProdBtn" role="tab" aria-selected="true" class="admin-tab active px-6 py-3 font-bold text-xs text-yody-navy inline-flex items-center gap-2">
+            <i data-lucide="boxes" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Quản lý 500 Sản phẩm &amp; Tồn kho</span>
+          </button>
+          <button onclick="switchAdminTab('orders')" id="adminTabOrderBtn" role="tab" aria-selected="false" class="admin-tab px-6 py-3 font-bold text-xs text-slate-600 hover:text-slate-900 inline-flex items-center gap-2">
+            <i data-lucide="clipboard-list" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Quản lý Đơn hàng (OMS)</span>
+          </button>
+        </div>
+
+        <div id="adminProductTab" class="p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="relative">
+              <label for="adminSearchProd" class="sr-only">Tìm mã SKU hoặc tên sản phẩm</label>
+              <input type="text" id="adminSearchProd" oninput="filterAdminProducts(this.value)" placeholder="Tìm mã SKU hoặc tên sản phẩm..." class="min-h-[40px] bg-slate-50 border border-slate-200 rounded-xl pl-3 pr-3 text-xs w-72 focus:border-yody-navy">
+            </div>
+            <div class="text-xs text-slate-600">
+              Hiển thị <span id="adminProdCount" class="font-bold tabular-nums">500</span> sản phẩm (Top 100 dòng đầu)
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-[540px] border border-slate-200 rounded-xl">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-100 sticky top-0 font-bold text-slate-800 z-10">
+                <tr>
+                  <th class="p-3 border-b">STT</th>
+                  <th class="p-3 border-b">Ảnh</th>
+                  <th class="p-3 border-b">Mã SKU</th>
+                  <th class="p-3 border-b">Tên sản phẩm</th>
+                  <th class="p-3 border-b">Danh mục</th>
+                  <th class="p-3 border-b text-right">Giá bán</th>
+                  <th class="p-3 border-b text-center">Tồn kho</th>
+                  <th class="p-3 border-b text-center">Đã bán</th>
+                  <th class="p-3 border-b text-center">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="adminOrderTab" class="p-4 space-y-4 hidden">
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-100 font-bold text-slate-800">
+                <tr>
+                  <th class="p-3 border-b">Mã đơn hàng</th>
+                  <th class="p-3 border-b">Khách hàng</th>
+                  <th class="p-3 border-b">Số điện thoại</th>
+                  <th class="p-3 border-b">Sản phẩm</th>
+                  <th class="p-3 border-b text-right">Tổng thanh toán</th>
+                  <th class="p-3 border-b">Phương thức</th>
+                  <th class="p-3 border-b text-center">Trạng thái</th>
+                  <th class="p-3 border-b text-center">Xử lý</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrderTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL: PRODUCT DETAIL                      -->
+  <!-- ========================================== -->
+  <div id="productDetailModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-scale-up">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50">
+        <span class="text-xs font-extrabold font-mono text-yody-navy uppercase tracking-wider" id="modalProductSku">YD1001</span>
+        <button onclick="closeProductModal()" aria-label="Đóng chi tiết sản phẩm" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="space-y-3">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 relative group">
+            <img id="modalProductImg" src="" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div id="modalDiscountBadge" class="absolute top-3 right-3 bg-red-600 text-white font-black text-xs px-2.5 py-1 rounded-full shadow-sm tabular-nums">-25%</div>
+          </div>
+          <div class="flex items-center justify-center gap-1.5 text-xs text-slate-500">
+            <i data-lucide="camera" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Hình ảnh thực tế từ Yody.vn CDN</span>
+          </div>
+        </div>
+
+        <div class="space-y-5 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div>
+              <div class="text-xs font-semibold text-slate-500 mb-1" id="modalProductCategory">Áo Polo Nam</div>
+              <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 leading-snug" id="modalProductName">Tên sản phẩm</h2>
+            </div>
+
+            <div class="flex items-baseline gap-3 p-3.5 bg-amber-50/70 rounded-xl border border-amber-200/60">
+              <span class="text-2xl font-black text-red-600 tabular-nums" id="modalProductPrice">299.000đ</span>
+              <span class="text-sm text-slate-500 line-through tabular-nums" id="modalProductOrigPrice">399.000đ</span>
+              <span id="modalSaveAmount" class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded ml-auto tabular-nums">Tiết kiệm</span>
+            </div>
+
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/70 text-xs space-y-1">
+              <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                <i data-lucide="leaf" class="w-4 h-4 text-emerald-600" aria-hidden="true"></i>
+                <span>Công nghệ chất liệu độc quyền:</span>
+              </div>
+              <p class="text-slate-600" id="modalProductMaterial">Vải Cafe khử mùi sinh học</p>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold text-slate-800 mb-2">Màu sắc: <span id="modalSelectedColor" class="font-semibold text-yody-navy">Đen</span></div>
+              <div class="flex flex-wrap gap-2" id="modalColorOptions"></div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-800">Kích cỡ: <span id="modalSelectedSize" class="font-semibold text-yody-navy">L</span></span>
+                <button onclick="openSizeGuideModal()" class="text-xs font-bold text-amber-800 hover:text-amber-950 inline-flex items-center gap-1 py-1 px-2 rounded hover:bg-amber-50 transition">
+                  <i data-lucide="wand-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Tư vấn chọn size AI</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-5 gap-2" id="modalSizeOptions"></div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2 text-xs">
+                <label for="modalQtyInput" class="font-bold text-slate-800">Số lượng:</label>
+                <span class="text-emerald-700 font-semibold tabular-nums" id="modalProductStock">Còn 45 sản phẩm</span>
+              </div>
+              <div class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50 p-1">
+                <button onclick="changeModalQty(-1)" aria-label="Giảm số lượng" class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100">-</button>
+                <input type="number" id="modalQtyInput" value="1" min="1" max="99" class="w-12 text-center text-sm font-bold bg-transparent tabular-nums">
+                <button onclick="changeModalQty(1)" aria-label="Tăng số lượng" class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex gap-3">
+            <button onclick="addModalToCart()" class="flex-1 min-h-[46px] bg-yody-navy hover:bg-yody-navyLight text-white font-extrabold text-sm rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2">
+              <i data-lucide="shopping-cart" class="w-4 h-4 text-yody-yellow" aria-hidden="true"></i>
+              <span>Thêm vào giỏ</span>
+            </button>
+            <button onclick="buyNowModal()" class="flex-1 min-h-[46px] bg-yody-yellow hover:bg-yody-yellowHover text-yody-navy font-black text-sm rounded-xl shadow-sm transition">
+              Mua ngay
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: AI SMART SIZE CONSULTANT            -->
+  <!-- ========================================== -->
+  <div id="sizeGuideModal" role="dialog" aria-modal="true" aria-labelledby="aiSizeTitle" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-scale-up">
+      <div class="flex items-center justify-between px-6 py-4 bg-yody-navy text-white">
+        <h2 id="aiSizeTitle" class="font-extrabold text-sm inline-flex items-center gap-2">
+          <i data-lucide="wand-2" class="w-4 h-4 text-yody-yellow" aria-hidden="true"></i>
+          <span>AI Smart Size Consultant</span>
+        </h2>
+        <button onclick="closeSizeGuideModal()" aria-label="Đóng bảng tư vấn size" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Nhập số đo thực tế để thuật toán phân tích chỉ số <strong class="text-slate-800">BMI + Độ chùng phom áo (Ease Allowance)</strong> theo chuẩn may mặc YODY.
+        </p>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="aiHeightInput" class="block text-xs font-bold text-slate-800 mb-1">Chiều cao (cm)</label>
+            <input type="number" id="aiHeightInput" value="172" min="140" max="210" class="w-full min-h-[44px] bg-slate-50 border border-slate-200 rounded-xl px-3 text-sm font-bold tabular-nums">
+          </div>
+          <div>
+            <label for="aiWeightInput" class="block text-xs font-bold text-slate-800 mb-1">Cân nặng (kg)</label>
+            <input type="number" id="aiWeightInput" value="67" min="35" max="130" class="w-full min-h-[44px] bg-slate-50 border border-slate-200 rounded-xl px-3 text-sm font-bold tabular-nums">
+          </div>
+        </div>
+
+        <div>
+          <label for="aiBodyType" class="block text-xs font-bold text-slate-800 mb-1">Dáng người (Body Type)</label>
+          <select id="aiBodyType" class="w-full min-h-[44px] bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-semibold text-slate-800">
+            <option value="normal">Cân đối (Chuẩn phom Regular)</option>
+            <option value="slim">Thon gọn / Gầy (Ưu tiên Slim fit)</option>
+            <option value="stout">Đậm người / Có bụng (Ưu tiên thoải mái Loose)</option>
+          </select>
+        </div>
+
+        <button onclick="calculateAiSize()" class="w-full min-h-[44px] bg-yody-navy hover:bg-yody-navyLight text-white font-extrabold text-xs rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2">
+          <i data-lucide="cpu" class="w-4 h-4 text-yody-yellow" aria-hidden="true"></i>
+          <span>Phân tích &amp; Đề xuất Size ngay</span>
+        </button>
+
+        <div id="aiResultBox" class="p-4 bg-amber-50 border border-amber-200 rounded-xl space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-950">Kích cỡ phù hợp nhất:</span>
+            <span class="text-2xl font-black text-yody-yellow px-3 py-0.5 bg-yody-navy rounded-lg" id="aiRecommendedSize">L</span>
+          </div>
+          <p class="text-xs text-amber-950 font-medium leading-relaxed" id="aiRecommendationReason">
+            Với chiều cao 172cm và 67kg, Size L mang lại phom dáng vừa vặn, không gò bó vùng ngực và vai.
+          </p>
+          <div class="pt-2 border-t border-amber-200/70 text-[11px] text-slate-700 grid grid-cols-3 text-center tabular-nums">
+            <div>Vai: <strong>44–45 cm</strong></div>
+            <div>Ngực: <strong>96–100 cm</strong></div>
+            <div>Dài: <strong>70 cm</strong></div>
+          </div>
+        </div>
+
+        <button onclick="applyAiSizeToModal()" class="w-full min-h-[42px] bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition">
+          Áp dụng kích cỡ này cho sản phẩm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- DRAWER: SHOPPING CART                      -->
+  <!-- ========================================== -->
+  <div id="cartDrawerBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden transition-opacity"></div>
+  <aside id="cartDrawer" role="dialog" aria-modal="true" aria-label="Giỏ hàng của bạn" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-yody-navy" aria-hidden="true"></i>
+        <h2 class="font-extrabold text-yody-navy text-base">Giỏ Hàng Của Bạn</h2>
+        <span id="cartDrawerCount" class="text-xs bg-yody-yellow text-yody-navy font-black px-2 py-0.5 rounded-full tabular-nums">0</span>
+      </div>
+      <button onclick="toggleCartDrawer(false)" aria-label="Đóng giỏ hàng" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="px-5 py-3 bg-amber-50/80 border-b border-amber-100 text-xs">
+      <div class="flex justify-between items-center mb-1.5">
+        <span class="text-amber-950 font-bold" id="freeShipText">Mua thêm 200.000đ để được Freeship</span>
+        <span class="text-amber-800 font-extrabold tabular-nums" id="freeShipPercent">0%</span>
+      </div>
+      <div class="w-full h-1.5 bg-amber-200 rounded-full overflow-hidden">
+        <div id="freeShipBar" class="h-full bg-yody-navy rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-3.5" id="cartItemsContainer"></div>
+
+    <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+      <div>
+        <label for="voucherInput" class="sr-only">Mã giảm giá</label>
+        <div class="flex gap-2">
+          <input type="text" id="voucherInput" placeholder="Nhập mã voucher (YODY50K, FREESHIP)..." class="flex-1 min-h-[42px] bg-white border border-slate-200 rounded-xl px-3 text-xs uppercase font-bold">
+          <button onclick="applyVoucher()" class="px-4 min-h-[42px] bg-yody-navy hover:bg-yody-navyLight text-white font-bold text-xs rounded-xl transition">
+            Áp dụng
+          </button>
+        </div>
+        <p id="voucherMessage" class="hidden text-xs font-semibold mt-1.5"></p>
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          <button onclick="useQuickVoucher('YODY50K')" class="text-[11px] bg-white border border-dashed border-amber-500 text-amber-900 px-2.5 py-1 rounded-md font-semibold hover:bg-amber-50 transition">
+            YODY50K (-50k)
+          </button>
+          <button onclick="useQuickVoucher('FREESHIP')" class="text-[11px] bg-white border border-dashed border-emerald-500 text-emerald-800 px-2.5 py-1 rounded-md font-semibold hover:bg-emerald-50 transition">
+            FREESHIP (0đ)
+          </button>
+          <button onclick="useQuickVoucher('UITEC312')" class="text-[11px] bg-white border border-dashed border-blue-500 text-blue-800 px-2.5 py-1 rounded-md font-semibold hover:bg-blue-50 transition">
+            UITEC312 (-15%)
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-200 tabular-nums">
+        <div class="flex justify-between">
+          <span>Tạm tính:</span>
+          <span class="font-bold text-slate-900" id="cartSubtotal">0đ</span>
+        </div>
+        <div class="flex justify-between text-emerald-700" id="cartDiscountRow">
+          <span>Giảm giá Voucher:</span>
+          <span class="font-bold" id="cartDiscountVal">-0đ</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Phí vận chuyển:</span>
+          <span class="font-bold text-slate-900" id="cartShippingFee">Miễn phí</span>
+        </div>
+        <div class="flex justify-between items-baseline pt-2 border-t border-slate-200 text-base font-black text-slate-900">
+          <span>Tổng thanh toán:</span>
+          <span class="text-xl text-red-600" id="cartGrandTotal">0đ</span>
+        </div>
+      </div>
+
+      <button onclick="openCheckoutModal()" id="cartCheckoutBtn" class="w-full min-h-[46px] bg-yody-yellow hover:bg-yody-yellowHover text-yody-navy font-black text-sm rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2">
+        <span>Tiến hành Thanh toán</span>
+        <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================== -->
+  <!-- MODAL: CHECKOUT & PAYMENT FLOW             -->
+  <!-- ========================================== -->
+  <div id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-scale-up">
+      <div class="px-6 py-4 bg-yody-navy text-white flex items-center justify-between">
+        <h2 id="checkoutTitle" class="font-extrabold text-base inline-flex items-center gap-2">
+          <i data-lucide="lock" class="w-4 h-4 text-yody-yellow" aria-hidden="true"></i>
+          <span>Thanh Toán Đơn Hàng An Toàn</span>
+        </h2>
+        <button onclick="closeCheckoutModal()" aria-label="Đóng cửa sổ thanh toán" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <!-- Step 1 -->
+        <div class="space-y-3">
+          <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-yody-yellow text-yody-navy text-xs font-black flex items-center justify-center">1</span>
+            <span>Thông tin người nhận hàng</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label for="orderCustomerName" class="block font-bold text-slate-800 mb-1">Họ và tên *</label>
+              <input type="text" id="orderCustomerName" value="Nguyễn Hữu Phú Hưng" class="w-full min-h-[42px] bg-slate-50 border border-slate-200 rounded-xl px-3">
+              <p id="errOrderName" class="hidden text-red-600 text-[11px] font-semibold mt-1"></p>
+            </div>
+            <div>
+              <label for="orderCustomerPhone" class="block font-bold text-slate-800 mb-1">Số điện thoại *</label>
+              <input type="tel" id="orderCustomerPhone" value="0987654321" class="w-full min-h-[42px] bg-slate-50 border border-slate-200 rounded-xl px-3 tabular-nums">
+              <p id="errOrderPhone" class="hidden text-red-600 text-[11px] font-semibold mt-1"></p>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="orderCustomerAddress" class="block font-bold text-slate-800 mb-1">Địa chỉ giao hàng *</label>
+              <input type="text" id="orderCustomerAddress" value="Khu phố 6, P. Linh Trung, TP. Thủ Đức, TP. Hồ Chí Minh" class="w-full min-h-[42px] bg-slate-50 border border-slate-200 rounded-xl px-3">
+              <p id="errOrderAddress" class="hidden text-red-600 text-[11px] font-semibold mt-1"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="space-y-3">
+          <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-yody-yellow text-yody-navy text-xs font-black flex items-center justify-center">2</span>
+            <span>Đơn vị vận chuyển</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <label class="p-3 border border-slate-200 rounded-xl flex items-center gap-2.5 cursor-pointer hover:border-yody-navy transition bg-slate-50">
+              <input type="radio" name="shippingCarrier" value="GHN" checked class="w-4 h-4 accent-yody-navy">
+              <div>
+                <div class="font-bold text-slate-900">Giao Hàng Nhanh</div>
+                <div class="text-[11px] text-slate-500">2–3 ngày | 25.000đ</div>
+              </div>
+            </label>
+            <label class="p-3 border border-slate-200 rounded-xl flex items-center gap-2.5 cursor-pointer hover:border-yody-navy transition bg-slate-50">
+              <input type="radio" name="shippingCarrier" value="ViettelPost" class="w-4 h-4 accent-yody-navy">
+              <div>
+                <div class="font-bold text-slate-900">Viettel Post</div>
+                <div class="text-[11px] text-slate-500">1–2 ngày | 30.000đ</div>
+              </div>
+            </label>
+            <label class="p-3 border border-slate-200 rounded-xl flex items-center gap-2.5 cursor-pointer hover:border-yody-navy transition bg-slate-50">
+              <input type="radio" name="shippingCarrier" value="Express" class="w-4 h-4 accent-yody-navy">
+              <div>
+                <div class="font-bold text-slate-900">Hỏa tốc 2H</div>
+                <div class="text-[11px] text-slate-500">Nội thành | 45.000đ</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="space-y-3">
+          <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-yody-yellow text-yody-navy text-xs font-black flex items-center justify-center">3</span>
+            <span>Phương thức thanh toán</span>
+          </h3>
+          <div class="space-y-2 text-xs">
+            <label class="p-3.5 border border-slate-200 rounded-xl flex items-center justify-between cursor-pointer hover:border-yody-navy transition bg-slate-50">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="paymentMethod" value="COD" checked onchange="togglePaymentPreview('COD')" class="w-4 h-4 accent-yody-navy">
+                <div>
+                  <div class="font-bold text-slate-900">Thanh toán khi nhận hàng (COD)</div>
+                  <div class="text-[11px] text-slate-600">Kiểm tra hàng trước khi thanh toán tiền mặt</div>
+                </div>
+              </div>
+              <i data-lucide="banknote" class="w-5 h-5 text-emerald-700" aria-hidden="true"></i>
+            </label>
+
+            <label class="p-3.5 border border-slate-200 rounded-xl flex items-center justify-between cursor-pointer hover:border-yody-navy transition bg-slate-50">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="paymentMethod" value="VNPAY" onchange="togglePaymentPreview('VNPAY')" class="w-4 h-4 accent-yody-navy">
+                <div>
+                  <div class="font-bold text-slate-900">Cổng VNPAY QR (Sandbox)</div>
+                  <div class="text-[11px] text-slate-600">Quét mã QR qua ứng dụng ngân hàng</div>
+                </div>
+              </div>
+              <span class="font-black text-blue-800 bg-blue-100 px-2.5 py-1 rounded text-[11px]">VNPAY-QR</span>
+            </label>
+
+            <label class="p-3.5 border border-slate-200 rounded-xl flex items-center justify-between cursor-pointer hover:border-yody-navy transition bg-slate-50">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="paymentMethod" value="MOMO" onchange="togglePaymentPreview('MOMO')" class="w-4 h-4 accent-yody-navy">
+                <div>
+                  <div class="font-bold text-slate-900">Ví điện tử MoMo Sandbox</div>
+                  <div class="text-[11px] text-slate-600">Thanh toán qua App MoMo</div>
+                </div>
+              </div>
+              <span class="font-black text-pink-800 bg-pink-100 px-2.5 py-1 rounded text-[11px]">MoMo</span>
+            </label>
+          </div>
+
+          <div id="vnpayQrBox" class="hidden p-4 bg-blue-50 border border-blue-200 rounded-xl space-y-3 text-center">
+            <div class="text-xs font-bold text-blue-950">MÃ THANH TOÁN VNPAY QR SANDBOX</div>
+            <div class="w-44 h-44 bg-white mx-auto p-2 rounded-xl border border-blue-300 shadow-sm flex items-center justify-center">
+              <img id="vnpayQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=YODY_PAYMENT_SANDBOX" alt="Mã QR thanh toán VNPAY" class="w-full h-full object-contain">
+            </div>
+            <p class="text-[11px] text-blue-900">Quét mã bằng ứng dụng ngân hàng để mô phỏng xác thực IPN Webhook</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div>
+          <div class="text-xs text-slate-600">Tổng thanh toán:</div>
+          <div class="text-xl font-black text-red-600 tabular-nums" id="checkoutTotalAmount">0đ</div>
+        </div>
+        <button onclick="submitOrder()" class="px-6 min-h-[46px] bg-yody-yellow hover:bg-yody-yellowHover text-yody-navy font-black text-sm rounded-xl shadow-sm transition inline-flex items-center gap-2">
+          <i data-lucide="check-circle" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Xác Nhận Đặt Hàng</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ORDER SUCCESS                       -->
+  <!-- ========================================== -->
+  <div id="orderSuccessModal" role="dialog" aria-modal="true" aria-labelledby="successTitle" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden p-6 text-center space-y-4 animate-scale-up">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto">
+        <i data-lucide="check-circle-2" class="w-9 h-9" aria-hidden="true"></i>
+      </div>
+      <div>
+        <h2 id="successTitle" class="text-2xl font-black text-slate-900">Đặt Hàng Thành Công!</h2>
+        <p class="text-xs text-slate-600 mt-1">Cảm ơn bạn đã mua sắm tại YODY Omnichannel</p>
+      </div>
+
+      <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-left text-xs space-y-2">
+        <div class="flex justify-between">
+          <span class="text-slate-600">Mã đơn hàng:</span>
+          <strong class="text-yody-navy font-mono font-black" id="successOrderId">YD-20261125-8492</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-600">Người nhận:</span>
+          <strong class="text-slate-900" id="successCustomer">Nguyễn Hữu Phú Hưng</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-600">Tổng tiền:</span>
+          <strong class="text-red-600 font-extrabold tabular-nums" id="successAmount">0đ</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-600">Phương thức:</span>
+          <span class="font-bold text-slate-800" id="successPayment">COD</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-600">Trạng thái:</span>
+          <span class="px-2 py-0.5 bg-amber-100 text-amber-900 rounded font-bold text-[11px]" id="successStatus">Chờ xác nhận</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button onclick="printOrderInvoice()" class="flex-1 min-h-[44px] bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition inline-flex items-center justify-center gap-1.5">
+          <i data-lucide="printer" class="w-4 h-4" aria-hidden="true"></i>
+          <span>In hóa đơn</span>
+        </button>
+        <button onclick="closeSuccessAndTrack()" class="flex-1 min-h-[44px] bg-yody-navy hover:bg-yody-navyLight text-white font-bold text-xs rounded-xl transition">
+          Theo dõi đơn hàng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-yody-navy text-slate-200 text-xs mt-12 pt-10 pb-6 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div class="space-y-3">
+        <div class="text-2xl font-black text-yody-yellow flex items-baseline">
+          YODY<span class="text-white text-3xl">.</span>
+        </div>
+        <p class="text-slate-300 leading-relaxed">
+          Đề tài môn học: <strong>Thiết kế Hệ thống Thương mại Điện tử (EC312)</strong><br>
+          Sinh viên thực hiện: <strong>Nguyễn Hữu Phú Hưng</strong> (MSSV: 24520606)<br>
+          Giảng viên hướng dẫn: <strong>ThS. Trình Trọng Tín</strong>
+        </p>
+      </div>
+      <div class="space-y-2">
+        <h3 class="font-bold text-white uppercase text-xs tracking-wider">Về Chúng Tôi</h3>
+        <ul class="space-y-1.5 text-slate-300">
+          <li><a href="javascript:void(0)" onclick="scrollToProducts()" class="hover:text-yody-yellow transition">Danh mục 500 sản phẩm</a></li>
+          <li><a href="javascript:void(0)" onclick="openSizeGuideModal()" class="hover:text-yody-yellow transition">Tư vấn Size AI</a></li>
+          <li><a href="javascript:void(0)" onclick="switchView('tracking')" class="hover:text-yody-yellow transition">Tra cứu vận đơn</a></li>
+          <li><a href="javascript:void(0)" onclick="switchView('admin')" class="hover:text-yody-yellow transition">Cổng quản trị OMS</a></li>
+        </ul>
+      </div>
+      <div class="space-y-2">
+        <h3 class="font-bold text-white uppercase text-xs tracking-wider">Tài Liệu Đồ Án</h3>
+        <ul class="space-y-1.5 text-slate-300">
+          <li><a href="YODY_500_SAN_PHAM_CO_HINH_ANH.xlsx" download class="hover:text-yody-yellow transition">Excel 500 sản phẩm có ảnh</a></li>
+          <li><a href="DESIGN_SYSTEM.md" target="_blank" class="hover:text-yody-yellow transition">Design System (UI/UX Pro Max)</a></li>
+          <li><a href="BAO_CAO_DO_AN_EC312_YODY.md" target="_blank" class="hover:text-yody-yellow transition">Báo cáo đồ án EC312</a></li>
+        </ul>
+      </div>
+      <div class="space-y-2">
+        <h3 class="font-bold text-white uppercase text-xs tracking-wider">Chuẩn Thiết Kế</h3>
+        <p class="text-slate-300 leading-relaxed">
+          Giao diện tối ưu theo quy chuẩn <strong>UI/UX Pro Max v2.0</strong>: Độ tương phản WCAG AA, vùng chạm ≥ 44px, SVG Vector Icons và Micro-interactions.
+        </p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 pt-4 border-t border-slate-800 text-center text-slate-400 text-[11px]">
+      © 2026 Nguyễn Hữu Phú Hưng (24520606) — Khoa Hệ thống Thông tin, ĐH Công nghệ Thông tin (UIT).
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="products_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+/* ==========================================================================
+   YODY OMNICHANNEL FASHION — DESIGN SYSTEM TOKENS & PRO MAX STYLES
+   Tuân thủ chuẩn UI/UX Pro Max v2.0 (WCAG 2.1 AA, Motion Tokens, CLS < 0.1)
+   ========================================================================== */
+
+:root {
+  /* Semantic Color Tokens */
+  --color-brand-navy: #0F2942;
+  --color-brand-navy-hover: #1A3B5C;
+  --color-brand-gold: #FCAF17;
+  --color-brand-gold-hover: #E59D0E;
+  --color-brand-gold-text: #92400E;
+
+  --color-bg-canvas: #F8FAFC;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #F1F5F9;
+
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+
+  --color-border-subtle: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  --color-success: #059669;
+  --color-danger: #DC2626;
+
+  /* Motion Tokens */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+}
+
+/* Base Typography & Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Priority 1: Accessibility Focus Rings (Không bao giờ xóa focus ring) */
+*:focus-visible {
+  outline: 2px solid var(--color-brand-gold);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-brand-navy);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(252, 175, 23, 0.35);
+}
+
+/* Hide scrollbar for horizontal category strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Priority 2: Touch Targets >= 44px cho nút tương tác chính */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Category Navigation Pills */
+.cat-pill {
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-subtle);
+  min-height: 38px;
+  transition: background-color var(--duration-fast) ease,
+              color var(--duration-fast) ease,
+              border-color var(--duration-fast) ease,
+              transform var(--duration-fast) ease;
+}
+
+.cat-pill:hover {
+  background-color: #FFFBEB;
+  color: var(--color-brand-gold-text);
+  border-color: #FCD34D;
+}
+
+.cat-pill.active {
+  background-color: var(--color-brand-navy);
+  color: #FFFFFF;
+  border-color: var(--color-brand-navy);
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(15, 41, 66, 0.18);
+}
+
+/* Size Filter Buttons */
+.size-btn {
+  min-height: 40px;
+  transition: all var(--duration-fast) ease;
+}
+
+.size-btn.active {
+  background-color: var(--color-brand-navy);
+  color: #FFFFFF;
+  border-color: var(--color-brand-navy);
+  box-shadow: 0 2px 4px rgba(15, 41, 66, 0.15);
+}
+
+/* Color Circle Swatches (Accessible border + ring) */
+.color-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-border-strong);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+              box-shadow var(--duration-fast) ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.12);
+}
+
+.color-swatch.active {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 2.5px var(--color-brand-navy);
+  transform: scale(1.08);
+}
+
+/* Product Card Lift (Stable layout bounds, no layout shift) */
+.product-card {
+  transition: transform var(--duration-base) var(--ease-out-expo),
+              box-shadow var(--duration-base) var(--ease-out-expo),
+              border-color var(--duration-base) ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -8px rgba(15, 41, 66, 0.12);
+  border-color: var(--color-border-strong);
+}
+
+/* Modal & Toast Animations */
+@keyframes scaleUp {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-scale-up {
+  animation: scaleUp var(--duration-base) var(--ease-out-expo) forwards;
+}
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.toast-enter {
+  animation: slideInRight var(--duration-base) var(--ease-out-expo) forwards;
+}
+
+/* Admin Tabs */
+.admin-tab {
+  min-height: 46px;
+  border-bottom: 2px solid transparent;
+  transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.admin-tab.active {
+  background-color: var(--color-bg-surface);
+  color: var(--color-brand-navy);
+  border-bottom-color: var(--color-brand-gold);
+}
+
+/* Inline Field Error State */
+.input-error {
+  border-color: var(--color-danger) !important;
+  background-color: #FEF2F2 !important;
+}
+
+/* Priority 7: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print Invoice */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #orderSuccessModal, #orderSuccessModal * {
+    visibility: visible;
+  }
+  #orderSuccessModal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white;
+  }
+}

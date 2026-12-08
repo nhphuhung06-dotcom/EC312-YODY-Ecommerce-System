@@ -1,0 +1,60 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T10:45:00.000Z" agent="Mozilla/5.0" version="24.7.17" type="device">
+  <diagram id="class" name="Class Diagram YODY">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="940" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_prod" value="Product (products_500.json)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="240" height="170" as="geometry" /></mxCell>
+        <mxCell id="c_prod_a" value="- id: int
+- sku: String
+- name: String
+- category: String
+- group: String
+- originalPrice: Number
+- price: Number
+- discount: Number
+- color: String
+- sizes: String[]
+- material: String
+- stock: int
+- sold: int" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="c_prod"><mxGeometry x="0" y="26" width="240" height="144" as="geometry" /></mxCell>
+        <mxCell id="c_cart" value="CartItem (localStorage)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="360" y="40" width="220" height="130" as="geometry" /></mxCell>
+        <mxCell id="c_cart_a" value="- id: int
+- sku: String
+- name: String
+- price: Number
+- color: String
+- size: String
+- quantity: int" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="c_cart"><mxGeometry x="0" y="26" width="220" height="104" as="geometry" /></mxCell>
+        <mxCell id="c_voucher" value="Voucher" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="660" y="40" width="210" height="110" as="geometry" /></mxCell>
+        <mxCell id="c_voucher_a" value="- code: String
+- type: fixed | percent | freeship
+- discount: Number
++ validate(subtotal): boolean" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="c_voucher"><mxGeometry x="0" y="26" width="210" height="84" as="geometry" /></mxCell>
+        <mxCell id="c_order" value="Order" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="350" y="260" width="240" height="190" as="geometry" /></mxCell>
+        <mxCell id="c_order_a" value="- id: String
+- customer: String
+- phone: String
+- address: String
+- items: CartItem[]
+- subtotal: Number
+- discount: Number
+- shippingFee: Number
+- total: Number
+- payment: COD | VNPAY | MOMO
+- status: String
+- carrier: String" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="c_order"><mxGeometry x="0" y="26" width="240" height="164" as="geometry" /></mxCell>
+        <mxCell id="c_ai" value="AISizeRecommender" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="280" width="240" height="110" as="geometry" /></mxCell>
+        <mxCell id="c_ai_a" value="- heightCm: Number
+- weightKg: Number
+- bodyType: String
++ calculateBMI(): Number
++ recommendSize(): String" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="c_ai"><mxGeometry x="0" y="26" width="240" height="84" as="geometry" /></mxCell>
+        <mxCell id="ce1" value="1..*" style="endArrow=open;html=1;" edge="1" parent="1" source="c_prod" target="c_cart"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce2" value="1..* (composition)" style="startArrow=diamondThin;startFill=1;endArrow=open;html=1;" edge="1" parent="1" source="c_order" target="c_cart"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce3" value="0..1" style="endArrow=open;html=1;" edge="1" parent="1" source="c_voucher" target="c_order"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce4" value="gợi ý size" style="dashed=1;endArrow=open;html=1;" edge="1" parent="1" source="c_ai" target="c_prod"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
